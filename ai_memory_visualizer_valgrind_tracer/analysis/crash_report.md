@@ -25,11 +25,11 @@ Root cause: the NULL "not found" return value of find_name is used without a che
 - On this system address 0 is deliberately left unmapped, so the access is guaranteed to fault. The crash is deterministic: with the key "dave" it will always crash, and with a key in the table it never would.
 
 ## 5. AI-assisted analysis
-**AI explanation (what the AI said):** (write here exactly what the AI said about the cause)
+**AI explanation (what the AI said):** "The program crashes because p is an uninitialized pointer that holds a garbage address."
 
 **Evaluation:**
-- Correct: (parts that match the causal chain above)
-- Incorrect or speculative: (parts that do not match the code, with the reason)
+- Correct: It correctly noticed that p is passed to strlen without any check.
+- Incorrect or speculative: p is not uninitialized. It is assigned the return value of find_name, which is deterministically NULL for the key dave, because no name matches and the function reaches return NULL. A garbage pointer would behave unpredictably, but this crash happens every time and Valgrind reports address 0x0.
 
 ## 6. Suggested fix (not applied)
 Check the return value before using it:

@@ -43,8 +43,8 @@ Result: ERROR SUMMARY: 4 errors from 4 contexts.
 - **Fix:** call free(leak) before leak = NULL.
 
 ## AI explanation that was wrong
-**AI claim:** (write here exactly what the AI said)
+**AI claim:** "The 40 bytes are still reachable because the program exits normally."
 
-**Why it is incorrect:** (explain, checking against the code and the Task 0 memory maps)
+**Why it is incorrect:** Valgrind reports definitely lost, not still reachable. At exit no pointer to the block exists, because line 20 sets leak to NULL and that was the only pointer to the 40-byte block from line 16. Still reachable would mean some pointer still holds the block address at exit, and the code shows none does.
 
-**Verification:** (what you ran or checked to prove it)
+**Verification:** The LEAK SUMMARY shows definitely lost 40 bytes in 1 blocks and still reachable 0 bytes in 0 blocks, which matches my reading of the code.
