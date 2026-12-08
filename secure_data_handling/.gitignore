@@ -1,0 +1,5 @@
+*.o
+secure_store
+core.*
+data
+data_len
