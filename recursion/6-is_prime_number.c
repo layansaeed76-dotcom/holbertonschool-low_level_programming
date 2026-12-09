@@ -1,7 +1,7 @@
 #include "main.h"
 
 /**
- * check_divisor - checks recursively for a divisor of n
+ * check_divisor - recursively searches a divisor of n
  * @n: the number to check
  * @d: the current divisor to test
  *
